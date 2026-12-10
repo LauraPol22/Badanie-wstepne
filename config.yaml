@@ -1,0 +1,41 @@
+
+# Konfiguracja eksperymentu HTTP/2 i HTTP/3
+
+server_url: "https://localhost/test/"
+
+netem_interface: "lo"
+
+files:
+  - name: "1KB.bin"
+    expected_size: 1024
+  - name: "1MB.bin"
+    expected_size: 1048576
+  - name: "10MB.bin"
+    expected_size: 10485760
+
+protocols:
+  HTTP/2:
+    curl_option: "--http2"
+  HTTP/3:
+    curl_option: "--http3-only"
+
+concurrency_levels:
+  - 1
+  - 8
+
+repeats: 3
+
+network_scenarios:
+  - name: "baseline"
+    delay_ms: 0
+    loss_percent: 0
+
+  - name: "latency"
+    delay_ms: 50
+    loss_percent: 0
+
+  - name: "latency_loss"
+    delay_ms: 50
+    loss_percent: 1
+
+output: "wyniki_pomiarow.csv"
